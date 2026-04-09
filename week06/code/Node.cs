@@ -9,37 +9,61 @@ public class Node
         this.Data = data;
     }
 
+    /// <summary>
+    /// Insert value into BST (no duplicates allowed)
+    /// </summary>
     public void Insert(int value)
     {
-        // TODO Start Problem 1
+        // Prevent duplicates
+        if (value == Data)
+            return;
 
         if (value < Data)
         {
-            // Insert to the left
-            if (Left is null)
+            if (Left == null)
                 Left = new Node(value);
             else
                 Left.Insert(value);
         }
         else
         {
-            // Insert to the right
-            if (Right is null)
+            if (Right == null)
                 Right = new Node(value);
             else
                 Right.Insert(value);
         }
     }
 
+    /// <summary>
+    /// Check if value exists in BST
+    /// </summary>
     public bool Contains(int value)
     {
-        // TODO Start Problem 2
-        return false;
+        if (value == Data)
+            return true;
+
+        if (value < Data)
+        {
+            if (Left == null)
+                return false;
+            return Left.Contains(value);
+        }
+        else
+        {
+            if (Right == null)
+                return false;
+            return Right.Contains(value);
+        }
     }
 
+    /// <summary>
+    /// Get height of the tree
+    /// </summary>
     public int GetHeight()
     {
-        // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        int leftHeight = Left == null ? 0 : Left.GetHeight();
+        int rightHeight = Right == null ? 0 : Right.GetHeight();
+
+        return Math.Max(leftHeight, rightHeight) + 1;
     }
 }
